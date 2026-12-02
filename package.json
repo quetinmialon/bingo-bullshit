@@ -1,0 +1,17 @@
+{
+  "name": "bingo-bullshit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Le bingo des cours et réunions qui auraient pu être un mail.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:browser": "playwright test",
+    "check": "node --check public/app.js && node --check public/core.js && node --check public/words.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}

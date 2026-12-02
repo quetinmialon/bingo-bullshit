@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#7754e8" />
+    <meta
+      name="description"
+      content="Transforme le jargon de tes cours et réunions en bingo. Grilles 3×3 ou 5×5, mode ITIL et sauvegarde locale. Du blabla, enfin utile."
+    />
+    <title>Bingo Bullshit — Du blabla, enfin utile.</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <svg
+      class="icon-library"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path
+          d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-2 5-5m2-4c2-3 3-5 5-5h3m-4-4 4 4-4 4"
+        />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <path
+          d="M12 16V3m-5 5 5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path
+          d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"
+        />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path
+          d="M12 5v16m0-16C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"
+        />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24">
+        <path
+          d="M7 3h10v7a5 5 0 0 1-10 0V3Zm10 2h4v3a4 4 0 0 1-4 4M7 5H3v3a4 4 0 0 0 4 4m5 3v6m-4 0h8"
+        />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="3" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="m16 3 5 5L8 21H3v-5L16 3Zm-3 3 5 5" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6m0-10v1" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Bingo Bullshit, accueil">
+        <img src="./favicon.svg" width="38" height="38" alt="" />
+        <span
+          >bingo<span class="brand-second">bullshit</span
+          ><span class="brand-period">.</span></span
+        >
+      </a>
+      <div class="header-right">
+        <span class="header-caption">L’art de rester attentif.</span
+        ><button class="text-button help-button" id="help-button">
+          <svg class="icon"><use href="#i-info" /></svg>Les règles
+        </button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">
+            <span class="live-dot"></span>POUR LES LONGUES RÉUNIONS. ET LES TRÈS
+            LONGS COURS.
+          </div>
+          <h1 id="page-title">
+            Du blabla. <br />Et
+            <span class="title-highlight"
+              >bingo<svg viewBox="0 0 280 15" aria-hidden="true">
+                <path d="M3 10Q130-2 277 7M20 14Q135 6 262 11" /></svg></span
+            >.
+          </h1>
+          <p class="intro-copy">
+            Un mot creux ? Une case cochée. <br />Aligne les buzzwords et donne
+            enfin du sens à la réunion.
+          </p>
+        </div>
+        <div class="hero-sticker" aria-hidden="true">
+          <svg class="sticker-spark" viewBox="0 0 80 80">
+            <path
+              d="m40 0 7 24L69 11 56 33l24 7-24 7 13 22-22-13-7 24-7-24-22 13 13-22L0 40l24-7L11 11l22 13Z"
+            /></svg
+          ><span
+            >100 %<br /><strong>synergique</strong
+            ><small>0 % productif</small></span
+          >
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Ta partie de bingo">
+        <div class="play-area">
+          <div class="controls">
+            <label class="theme-select"
+              ><svg class="icon"><use href="#i-spark" /></svg
+              ><span class="sr-only">Choisir le thème</span
+              ><select id="theme">
+                <option value="classic">Le grand mélange</option>
+                <option value="itil">Spécial ITIL</option>
+                <option value="custom">Mes propres mots</option></select
+              ><span class="select-chevron" aria-hidden="true"></span
+            ></label>
+            <div
+              class="size-control"
+              role="group"
+              aria-label="Taille de la grille"
+            >
+              <button type="button" data-size="3" aria-pressed="false">
+                3 × 3</button
+              ><button type="button" data-size="5" aria-pressed="true">
+                5 × 5
+              </button>
+            </div>
+            <button type="button" class="button primary new-game" id="new-game">
+              <svg class="icon"><use href="#i-shuffle" /></svg>Nouvelle grille
+            </button>
+          </div>
+
+          <section class="board-card" aria-label="Grille de bingo">
+            <div class="board-top">
+              <div>
+                <span class="eyebrow">TON TERRAIN DE JEU</span>
+                <h2 id="board-theme">Le grand mélange</h2>
+              </div>
+              <span
+                class="board-code"
+                id="board-code"
+                title="Identifiant de cette grille"
+              ></span>
+            </div>
+            <div class="bingo-heading" id="bingo-heading" aria-hidden="true">
+              <span>B</span><span>I</span><span>N</span><span>G</span
+              ><span>O</span>
+            </div>
+            <div
+              id="board"
+              class="bingo-board"
+              data-size="5"
+              aria-label="Termes à cocher"
+            ></div>
+            <div class="board-bottom">
+              <label class="joker-label"
+                ><input type="checkbox" id="free-center" /><span
+                  >Joker au centre</span
+                ><span class="mini-tag">OFFERT PAR LA MAISON</span></label
+              ><button class="text-button reset-button" id="reset">
+                <svg class="icon"><use href="#i-reset" /></svg>Tout décocher
+              </button>
+            </div>
+          </section>
+
+          <div class="under-board">
+            <span id="save-status"
+              ><svg class="icon"><use href="#i-check" /></svg>Progression
+              sauvegardée sur cet appareil</span
+            ><button class="text-button" id="share">
+              <svg class="icon"><use href="#i-share" /></svg>Partager la grille
+            </button>
+          </div>
+        </div>
+
+        <aside class="sidebar" aria-label="Progression et aide">
+          <section class="score-card">
+            <div class="score-title">
+              <span class="eyebrow">LE COMPTE EST BON</span
+              ><svg class="icon"><use href="#i-spark" /></svg>
+            </div>
+            <div class="score-number">
+              <span id="marked-count">00</span
+              ><span class="score-total"
+                >/ <span id="total-count">25</span></span
+              >
+            </div>
+            <p class="score-caption">buzzwords débusqués</p>
+            <progress
+              id="progress"
+              value="0"
+              max="25"
+              aria-label="Cases cochées"
+            >
+              0 sur 25
+            </progress>
+            <div class="score-divider"></div>
+            <div class="bingo-score">
+              <span
+                ><svg class="icon"><use href="#i-cup" /></svg>Bingos</span
+              ><strong id="bingo-count">0</strong>
+            </div>
+            <p class="next-line" id="next-line">À 5 cases de la gloire.</p>
+          </section>
+
+          <section class="how-card">
+            <span class="section-label">LE PLAN D’ACTION</span>
+            <h2>Écoute. Coche. <br />Savoure.</h2>
+            <ol class="steps">
+              <li>
+                <span>01</span>
+                <p>
+                  Tends l’oreille.<small
+                    >Le prochain « synergie » arrive.</small
+                  >
+                </p>
+              </li>
+              <li>
+                <span>02</span>
+                <p>
+                  Coche le mot entendu.<small
+                    >Un clic de trop ? Reclique.</small
+                  >
+                </p>
+              </li>
+              <li>
+                <span>03</span>
+                <p>
+                  Aligne une ligne complète.<small
+                    >Horizontale, verticale ou diagonale.</small
+                  >
+                </p>
+              </li>
+            </ol>
+            <div class="rules-note">
+              Crier « BINGO ! » reste à ta discrétion.
+            </div>
+          </section>
+
+          <section class="words-card">
+            <div class="words-icon">
+              <svg class="icon"><use href="#i-book" /></svg>
+            </div>
+            <div>
+              <h2>Du jargon maison ?</h2>
+              <p>
+                Ajoute les pépites de ton cours. <br />On connaît tous un
+                spécialiste.
+              </p>
+            </div>
+            <button class="text-button" id="edit-words">
+              <svg class="icon"><use href="#i-edit" /></svg>Personnaliser les
+              mots
+            </button>
+          </section>
+        </aside>
+      </section>
+
+      <footer class="site-footer">
+        <p>Fait avec du second degré et une forte valeur ajoutée.</p>
+        <div>
+          <span
+            ><svg class="icon"><use href="#i-lock" /></svg>Sans compte. Sans
+            tracking.</span
+          ><button class="text-button" id="about-button">
+            À propos & sources
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <dialog
+      id="confirm-dialog"
+      class="modal compact-modal"
+      aria-labelledby="confirm-title"
+    >
+      <form method="dialog">
+        <button class="close-button" aria-label="Fermer">
+          <svg class="icon"><use href="#i-close" /></svg></button
+        ><span class="modal-icon"
+          ><svg class="icon"><use href="#i-shuffle" /></svg
+        ></span>
+        <h2 id="confirm-title">On repart de zéro ?</h2>
+        <p id="confirm-description">Ta progression actuelle sera remplacée.</p>
+        <div class="modal-actions">
+          <button class="button secondary" value="cancel" autofocus>
+            Garder ma grille</button
+          ><button class="button primary" value="confirm" id="confirm-action">
+            C’est parti
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="words-dialog" class="modal" aria-labelledby="words-title">
+      <button class="close-button" data-close aria-label="Fermer">
+        <svg class="icon"><use href="#i-close" /></svg></button
+      ><span class="modal-eyebrow">LE DICTIONNAIRE DU BLABLA</span>
+      <h2 id="words-title">Ton cours. Tes mots.</h2>
+      <p>
+        Les expressions cultes de la prof méritent leur propre grille. Un terme
+        par ligne, sans doublon.
+      </p>
+      <form id="words-form">
+        <label for="custom-words" class="field-label"
+          >Ta liste personnalisée <span id="word-counter">0 terme</span></label
+        ><textarea
+          id="custom-words"
+          rows="9"
+          maxlength="30300"
+          placeholder="Synergie transversale&#10;On en reparle en comité&#10;C’est dans le référentiel…"
+          spellcheck="false"
+          aria-describedby="words-hint words-error"
+        ></textarea>
+        <p class="field-hint" id="words-hint">
+          Minimum 25 termes pour une grille 5 × 5. Maximum 300 termes de 100
+          caractères.
+        </p>
+        <p class="form-error" id="words-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="button secondary" data-close>
+            Annuler</button
+          ><button type="submit" class="button primary">
+            Jouer avec ces mots
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="share-dialog" class="modal" aria-labelledby="share-title">
+      <button class="close-button" data-close aria-label="Fermer">
+        <svg class="icon"><use href="#i-close" /></svg></button
+      ><span class="modal-icon"
+        ><svg class="icon"><use href="#i-share" /></svg
+      ></span>
+      <h2 id="share-title">Le bullshit, ça se partage.</h2>
+      <p>
+        Ce lien donne exactement la même grille à tes camarades. Chacun coche
+        ses cases de son côté.
+      </p>
+      <label for="share-url" class="field-label">Lien de ta grille</label
+      ><input id="share-url" class="share-input" readonly />
+      <div class="modal-actions">
+        <button class="button primary" id="copy-link">Copier le lien</button>
+      </div>
+      <p class="field-hint">Tes cases cochées restent sur ton appareil.</p>
+    </dialog>
+
+    <dialog id="win-dialog" class="modal win-modal" aria-labelledby="win-title">
+      <button class="close-button" data-close aria-label="Fermer">
+        <svg class="icon"><use href="#i-close" /></svg>
+      </button>
+      <div class="win-trophy">
+        <svg class="icon"><use href="#i-cup" /></svg>
+      </div>
+      <span class="modal-eyebrow">OBJECTIF STRATÉGIQUE ATTEINT</span>
+      <h2 id="win-title">Bullsh… BINGO !</h2>
+      <p id="win-description">
+        Une ligne complète. Une belle démonstration de synergie.
+      </p>
+      <button class="button primary" data-close>
+        Continuer à créer de la valeur</button
+      ><span class="win-footnote">La réunion, elle, continue.</span>
+    </dialog>
+
+    <dialog id="help-dialog" class="modal" aria-labelledby="help-title">
+      <button class="close-button" data-close aria-label="Fermer">
+        <svg class="icon"><use href="#i-close" /></svg></button
+      ><span class="modal-eyebrow">ON CADRE LE SUJET</span>
+      <h2 id="help-title">Une règle. Zéro comité.</h2>
+      <p>
+        Choisis un thème et une grille de 3 × 3 ou 5 × 5. Quand un terme est
+        prononcé, coche sa case. Une ligne, une colonne ou une diagonale
+        complète : c’est bingo ! Tu peux continuer pour en cumuler plusieurs.
+      </p>
+      <p>
+        Le joker est une case déjà cochée au centre. Active-le avant de
+        commencer. Chaque nouvelle grille est tirée au hasard : partage
+        l’adresse du site pour jouer avec des grilles différentes, ou « Partager
+        la grille » pour avoir les mêmes cases.
+      </p>
+      <p>
+        Ta grille et tes coches sont enregistrées automatiquement dans ce
+        navigateur. Tu peux fermer l’onglet et revenir plus tard.
+      </p>
+      <button class="button primary" data-close>Bien reçu, on s’aligne.</button>
+    </dialog>
+
+    <dialog id="about-dialog" class="modal" aria-labelledby="about-title">
+      <button class="close-button" data-close aria-label="Fermer">
+        <svg class="icon"><use href="#i-close" /></svg></button
+      ><span class="modal-eyebrow">EN TOUTE TRANSPARENCE</span>
+      <h2 id="about-title">Du second degré.<br />Pas de backend.</h2>
+      <p>
+        Un petit jeu pour les cours et les réunions riches en jargon. Un terme
+        technique peut avoir un vrai sens : ici, on joue avec son utilisation à
+        toutes les sauces.
+      </p>
+      <p>
+        Inspiré du
+        <a
+          href="https://www.bullshitor.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Bullshitor</a
+        >. Trois concepts de son générateur complètent une sélection maison de
+        vocabulaire numérique, management et ITIL. Ce projet est indépendant et
+        n’est pas affilié au Bullshitor.
+      </p>
+      <p>
+        Les mots sont intégrés à l’app. Aucun appel à une API, aucune publicité,
+        aucun outil de suivi. Seule ta grille active et ta liste personnelle
+        sont conservées dans le localStorage de ce navigateur. Un lien partagé
+        contient les mots de la grille : transmets-le aux personnes de ton
+        choix.
+      </p>
+      <button class="button primary" data-close>Ça fait sens.</button>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div
+      id="announcement"
+      class="sr-only"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <noscript
+      ><div class="noscript">
+        Active JavaScript pour jouer au bingo. Aucune connexion à un service
+        externe n’est nécessaire.
+      </div></noscript
+    >
+  </body>
+</html>
